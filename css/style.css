@@ -165,6 +165,18 @@ h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
 h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
 h3 { font-size: clamp(1.25rem, 3vw, 1.75rem); }
 
+/* Títulos en mayúscula: solo visual, el HTML conserva su caja original */
+.hero-title,
+.section-title,
+.includes-title,
+.work-title,
+.why-title,
+.faq-item summary,
+.term-caption-title,
+.work-tag {
+  text-transform: uppercase;
+}
+
 p {
   font-size: 1rem;
   line-height: 1.7;
@@ -430,6 +442,7 @@ header {
 .hero-title {
   margin-bottom: 1rem;
   color: var(--green-text);
+  letter-spacing: 0.07em;
 }
 
 .hero-subtitle {
@@ -471,6 +484,7 @@ header {
   text-align: center;
   margin-bottom: 1rem;
   color: var(--green-text);
+  letter-spacing: 0.07em;
 }
 
 .section-lead {
@@ -785,7 +799,7 @@ header {
   margin: 0;
   color: var(--green-text);
   font-size: 1.4rem;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.06em;
 }
 
 .work-head {
@@ -1264,6 +1278,16 @@ body.work-modal-open {
   text-align: left;
 }
 
+/* Honeypot de FormSubmit: invisible para las personas, presente para los bots */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Borde luminoso giratorio de los campos del formulario */
 
 .field-frame {
@@ -1425,6 +1449,7 @@ body.work-modal-open {
   gap: 1rem;
   color: var(--text);
   font-size: 1.1rem;
+  letter-spacing: 0.04em;
   cursor: pointer;
   list-style: none;
 }
