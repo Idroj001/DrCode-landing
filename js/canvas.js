@@ -23,16 +23,18 @@ function buildGradient() {
 }
 
 function trailColor() {
-  return isDark() ? 'rgba(14, 17, 15, 0.07)' : 'rgba(244, 246, 245, 0.07)';
+  return isDark() ? 'rgba(14, 17, 15, 0.07)' : 'rgba(244, 246, 245, 0.055)';
 }
 
 function sizeCanvas() {
   const previous = drops;
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  const columns = Math.max(1, Math.ceil(canvas.width / fontSize));
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.floor(window.innerWidth * dpr);
+  canvas.height = Math.floor(window.innerHeight * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const columns = Math.max(1, Math.ceil(window.innerWidth / fontSize));
   drops = Array.from({ length: columns }, (_, i) =>
-    i < previous.length ? previous[i] : Math.random() * (canvas.height / fontSize)
+    i < previous.length ? previous[i] : Math.random() * (window.innerHeight / fontSize)
   );
 }
 
@@ -46,7 +48,7 @@ function draw(timestamp) {
   lastFrame = timestamp;
 
   ctx.fillStyle = trailColor();
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
 
   ctx.fillStyle = gradient;
   ctx.font = `${fontSize}px monospace`;
@@ -59,7 +61,7 @@ function draw(timestamp) {
     ctx.fillText(char, x, y);
     drops[i] += 0.35 + Math.random() * 0.35;
 
-    if (drops[i] * fontSize > canvas.height && Math.random() > 0.976) {
+    if (drops[i] * fontSize > window.innerHeight && Math.random() > 0.976) {
       drops[i] = 0;
     }
   }
@@ -70,7 +72,7 @@ function stop() {
     cancelAnimationFrame(animId);
     animId = null;
   }
-  if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (ctx) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 }
 
 function start() {

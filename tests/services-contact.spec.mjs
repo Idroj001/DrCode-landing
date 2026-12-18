@@ -36,7 +36,7 @@ test.describe('servicios', () => {
     const tarjeta = page.locator('.term-item').filter({ hasText: 'tarjeta-digital' });
     await expect(tarjeta).toHaveCount(1);
     await expect(tarjeta).toContainText('$20');
-    await expect(tarjeta.locator('.term-price-old')).toHaveText('$80');
+    await expect(tarjeta.locator('.term-price-old')).toHaveText('$40');
 
     const prices = await page.locator('.term-price').allTextContents();
     expect(prices).toHaveLength(11);
@@ -44,11 +44,11 @@ test.describe('servicios', () => {
       expect(price).toMatch(/^\$\d+$/);
     }
 
-    // 75% de descuento: el precio anterior siempre es 4x el final
+    // 50% de descuento: el precio anterior siempre es 2x el final
     const old = await page.locator('.term-price-old').allTextContents();
     expect(old).toHaveLength(11);
     old.forEach((text, index) => {
-      expect(Number(text.slice(1))).toBe(Number(prices[index].slice(1)) * 4);
+      expect(Number(text.slice(1))).toBe(Number(prices[index].slice(1)) * 2);
     });
 
     const crossed = await page.locator('.term-price-old').first().evaluate(el =>
@@ -93,7 +93,7 @@ test.describe('servicios', () => {
     await expect(page.locator('.term-panels a')).toHaveCount(0);
     await expect(page.locator('#servicios a')).toHaveCount(0);
     await expect(page.locator('.term-cta')).toHaveCount(0);
-    await expect(page.locator('.term-badge').first()).toHaveText('LANZAMIENTO 75% OFF');
+    await expect(page.locator('.term-badge').first()).toHaveText('LANZAMIENTO 50% OFF');
   });
 
   test('el bloque de qué incluye el precio tiene cinco puntos', async ({ page }) => {

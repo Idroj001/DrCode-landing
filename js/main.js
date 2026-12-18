@@ -314,14 +314,14 @@ function initSkillsCarousel() {
   if (!container) return;
 
   const skills = [
-    { name: 'HTML5', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg', desc: 'Estructura semántica y contenido web accesible' },
-    { name: 'CSS3', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg', desc: 'Estilos modernos, animaciones y diseño responsivo' },
-    { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg', desc: 'Interactividad dinámica y lógica del lado del cliente' },
+    { name: 'HTML5', icon: 'assets/skills/html5.svg', desc: 'Estructura semántica y contenido web accesible' },
+    { name: 'CSS3', icon: 'assets/skills/css3.svg', desc: 'Estilos modernos, animaciones y diseño responsivo' },
+    { name: 'JavaScript', icon: 'assets/skills/javascript.svg', desc: 'Interactividad dinámica y lógica del lado del cliente' },
     { name: 'OpenCode', icon: 'assets/skills/opencode.svg', desc: 'Agente de IA open source para desarrollo asistido' },
-    { name: 'Warp', icon: 'https://cdn.simpleicons.org/warp/01A4FF', desc: 'Terminal moderna con productividad aumentada' },
-    { name: 'Obsidian', icon: 'https://cdn.simpleicons.org/obsidian/7C3AED', desc: 'Gestión de conocimiento y notas interconectadas' },
-    { name: 'Hostinger', icon: 'https://cdn.simpleicons.org/hostinger/673DE6', desc: 'Hosting web rápido y panel de control intuitivo' },
-    { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg', desc: 'Control de versiones y colaboración en equipo' }
+    { name: 'Warp', icon: 'assets/skills/warp.svg', desc: 'Terminal moderna con productividad aumentada' },
+    { name: 'Obsidian', icon: 'assets/skills/obsidian.svg', desc: 'Gestión de conocimiento y notas interconectadas' },
+    { name: 'Hostinger', icon: 'assets/skills/hostinger.svg', desc: 'Hosting web rápido y panel de control intuitivo' },
+    { name: 'GitHub', icon: 'assets/skills/github.svg', desc: 'Control de versiones y colaboración en equipo' }
   ];
 
   let slidesHTML = '';

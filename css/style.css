@@ -52,7 +52,7 @@
 
   /* Cabecera, footer y canvas */
   --header-footer-bg: rgba(255, 255, 255, 0.78);
-  --matrix-opacity: 0.22;
+  --matrix-opacity: 0.40;
   --focus-ring: #00663f;
 
   /* Alias heredados */
@@ -1919,7 +1919,7 @@ footer {
 
 @media (max-width: 360px) {
   /* En pantallas muy angostas el precio anterior se come el nombre: el
-     badge ya anuncia el 75% OFF y queda solo el precio final. */
+     badge ya anuncia el 50% OFF y queda solo el precio final. */
   .term-price-old {
     display: none;
   }

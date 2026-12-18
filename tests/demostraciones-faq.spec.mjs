@@ -198,8 +198,8 @@ test.describe('oferta', () => {
     await expect(note).toContainText('desde');
     await expect(note).toContainText('$20');
 
-    // El 75% vive en el badge y en el precio tachado, no en un botón al catálogo
-    await expect(page.locator('.term-badge').first()).toHaveText('LANZAMIENTO 75% OFF');
+    // El 50% vive en el badge y en el precio tachado, no en un botón al catálogo
+    await expect(page.locator('.term-badge').first()).toHaveText('LANZAMIENTO 50% OFF');
     await expect(page.locator('.term-price-old')).toHaveCount(11);
     await expect(page.locator('.term-cta')).toHaveCount(0);
   });
